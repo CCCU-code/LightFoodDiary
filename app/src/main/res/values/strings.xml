@@ -1,13 +1,14 @@
 <resources>
     <string name="app_name">LightFoodDiary</string>
     <string name="total_hot">今日摄入总热量：</string>
-    <string name="empty_show">今天还没记录饮食哦~\n点右下角+添加吧</string>
+    <string name="empty_show">今天还没记录饮食哦~\n点右下角添加吧</string>
     <string name="today">今日</string>
     <string name="count">统计</string>
     <string name="mine">我的</string>
     <string name="food_name">食物名称</string>
     <string name="rl">热量(单位：千卡)</string>
     <string name="delete">删除</string>
+    <string name="count_seven_day_total_hot">近7天热量统计：</string>
     <string-array name="meal_array">
         <item>早餐</item>
         <item>午餐</item>
