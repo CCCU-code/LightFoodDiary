@@ -1,0 +1,108 @@
+<Slide>
+  <Box
+    width={1280}
+    height={720}
+    style={{
+      background: "#FFFFFF",
+      padding: "60px"
+    }}
+  >
+    <Box style={{ marginBottom: 30 }}>
+      <Text
+        style={{
+          fontSize: 36,
+          fontWeight: "bold",
+          color: "#1E4FA8",
+          marginBottom: 8
+        }}
+      >
+        SQLite数据库设计
+      </Text>
+      <Box
+        style={{
+          width: 100,
+          height: 2,
+          background: "#1E4FA8"
+        }}
+      />
+    </Box>
+
+    <Box style={{ flexDirection: "row", gap: 32 }}>
+      {/* 左侧代码 */}
+      <Box style={{ flex: 1 }}>
+        <CodeBlock
+          code={`public class FoodDbHelper extends SQLiteOpenHelper {
+    private static final String DB_NAME = "light_food.db";
+    private static final int DB_VERSION = 1;
+    
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String createTable = "CREATE TABLE food_table ("
+            + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+            + "name TEXT, "
+            + "calorie INTEGER, "
+            + "meal TEXT, "
+            + "date TEXT)";
+        db.execSQL(createTable);
+    }
+}`}
+          language='java'
+          width={560}
+          fontSize={11}
+          theme='github-light'
+        />
+      </Box>
+
+      {/* 右侧说明 */}
+      <Box style={{ flex: 1 }}>
+        <Box style={{ gap: 12 }}>
+          <Box
+            style={{
+              padding: "16px",
+              background: "#E8EFF8",
+              borderRadius: 8
+            }}
+          >
+            <Text style={{ fontSize: 18, fontWeight: "bold", color: "#1E4FA8", marginBottom: 8 }}>
+              数据库结构
+            </Text>
+            <Text style={{ fontSize: 16, color: "#1A2230", lineHeight: 1.5 }}>
+              food_table表存储饮食记录，包含id、name、calorie、meal、date字段
+            </Text>
+          </Box>
+
+          <Box
+            style={{
+              padding: "16px",
+              background: "#E8EFF8",
+              borderRadius: 8
+            }}
+          >
+            <Text style={{ fontSize: 18, fontWeight: "bold", color: "#1E4FA8", marginBottom: 8 }}>
+              对应知识点
+            </Text>
+            <Text style={{ fontSize: 16, color: "#1A2230", lineHeight: 1.5 }}>
+              第十一讲：SQLite数据库 - 掌握SQLiteOpenHelper与CRUD操作
+            </Text>
+          </Box>
+
+          <Box
+            style={{
+              padding: "16px",
+              background: "#E8F5E9",
+              borderRadius: 8,
+              border: "2px solid #4CAF50"
+            }}
+          >
+            <Text style={{ fontSize: 18, fontWeight: "bold", color: "#2E7D32", marginBottom: 8 }}>
+              DAO模式
+            </Text>
+            <Text style={{ fontSize: 16, color: "#1A2230", lineHeight: 1.5 }}>
+              FoodDao封装数据库操作，提供insert、query、delete等方法
+            </Text>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

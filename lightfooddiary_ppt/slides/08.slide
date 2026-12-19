@@ -1,0 +1,128 @@
+<Slide>
+  <Box
+    width={1280}
+    height={720}
+    style={{
+      background: "#FFFFFF",
+      padding: "60px"
+    }}
+  >
+    <Box style={{ marginBottom: 30 }}>
+      <Text
+        style={{
+          fontSize: 36,
+          fontWeight: "bold",
+          color: "#1E4FA8",
+          marginBottom: 8
+        }}
+      >
+        网络请求与异步处理
+      </Text>
+      <Box
+        style={{
+          width: 100,
+          height: 2,
+          background: "#1E4FA8"
+        }}
+      />
+    </Box>
+
+    <Box style={{ flexDirection: "row", gap: 32 }}>
+      {/* 左侧代码 */}
+      <Box style={{ flex: 1 }}>
+        <CodeBlock
+          code={`// 在子线程中执行网络请求
+new Thread(() -> {
+    try {
+        URL url = new URL("https://api.example.com");
+        HttpURLConnection conn = (HttpURLConnection) 
+            url.openConnection();
+        conn.setRequestMethod("GET");
+        
+        BufferedReader reader = new BufferedReader(
+            new InputStreamReader(conn.getInputStream()));
+        StringBuilder response = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            response.append(line);
+        }
+        
+        // 回到主线程更新UI
+        new Handler(Looper.getMainLooper()).post(() -> {
+            textView.setText(response.toString());
+        });
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}).start();`}
+          language='java'
+          width={560}
+          fontSize={11}
+          theme='github-light'
+        />
+      </Box>
+
+      {/* 右侧说明 */}
+      <Box style={{ flex: 1 }}>
+        <Box style={{ gap: 12 }}>
+          <Box
+            style={{
+              padding: "16px",
+              background: "#E8EFF8",
+              borderRadius: 8
+            }}
+          >
+            <Text style={{ fontSize: 18, fontWeight: "bold", color: "#1E4FA8", marginBottom: 8 }}>
+              异步编程模式
+            </Text>
+            <Text style={{ fontSize: 16, color: "#1A2230", lineHeight: 1.5 }}>
+              子线程执行网络请求，Handler切回主线程更新UI，避免ANR
+            </Text>
+          </Box>
+
+          <Box
+            style={{
+              padding: "16px",
+              background: "#E8EFF8",
+              borderRadius: 8
+            }}
+          >
+            <Text style={{ fontSize: 18, fontWeight: "bold", color: "#1E4FA8", marginBottom: 8 }}>
+              对应知识点
+            </Text>
+            <Text style={{ fontSize: 16, color: "#1A2230", lineHeight: 1.5 }}>
+              第七讲：网络请求与异步处理 - 掌握HTTP请求与多线程
+            </Text>
+          </Box>
+
+          <Box
+            style={{
+              padding: "16px",
+              background: "#FFF3E0",
+              borderRadius: 8,
+              border: "2px solid #E65100"
+            }}
+          >
+            <Text style={{ fontSize: 18, fontWeight: "bold", color: "#E65100", marginBottom: 8 }}>
+              应用截图
+            </Text>
+            <Box
+              style={{
+                height: 100,
+                background: "#FFFFFF",
+                borderRadius: 4,
+                border: "2px dashed #E65100",
+                justifyContent: "center",
+                alignItems: "center"
+              }}
+            >
+              <Text style={{ fontSize: 14, color: "#1A2230" }}>
+                [请插入应用截图]
+              </Text>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

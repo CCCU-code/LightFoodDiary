@@ -11,28 +11,25 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="#f19d39"
-        android:paddingTop="50dp"
-        android:paddingBottom="30dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp">
+        android:padding="24dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/total_hot"
             android:textColor="#FFFFFF"
-            android:textSize="22sp"
+            android:textSize="30sp"
             android:textStyle="bold"
-            android:gravity="center"
-            android:layout_marginBottom="8dp"/>
+            android:gravity="center" />
 
         <TextView
             android:id="@+id/tv_total_calorie"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="0 kcal"
             android:textColor="#FFFFFF"
-            android:textSize="24sp"
+            android:textSize="30sp"
             android:textStyle="bold"
             android:gravity="center" />
     </LinearLayout>
@@ -44,7 +41,6 @@
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:text="@string/empty_show"
-        android:textSize="30sp"
         android:gravity="center"
         android:textColor="#999999"
         android:visibility="gone"/>
