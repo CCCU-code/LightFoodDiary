@@ -17,3 +17,25 @@ local.properties
 # WorkBuddy memory files
 .workbuddy/
 *.workbuddy
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# PowerPoint 临时文件
+~$*
+*.tmp
+*.temp
+
+# IDE 配置文件
+.idea/deploymentTargetSelector.xml
+.idea/deviceManager.xml
+.idea/migrations.xml
+
+# 幻灯片生成工具临时文件
+.slidep/
+
+# 设计文档（可选）
+DESIGN.md
+功能演示测试方案.md
