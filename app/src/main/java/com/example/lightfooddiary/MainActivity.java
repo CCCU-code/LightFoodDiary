@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
         // 2. 初始化页面对象
         todayFragment = new TodayFragment();
         statsFragment = new StatsFragment();
-        mineFragment = new MineFragment();
+//        mineFragment = new MineFragment();
 
         // 3. 默认显示首页
         switchFragment(todayFragment);
@@ -60,23 +60,17 @@ public class MainActivity extends AppCompatActivity {
 
         // 如果目标页面已经添加过了，直接显示；否则添加到容器里
         if (!targetFragment.isAdded()) {
-            ft.add(R.id.fragment_container, targetFragment, targetFragment.getClass().getSimpleName());
+            ft.add(R.id.fragment_container, targetFragment);
         } else {
             ft.show(targetFragment);
         }
 
         // 隐藏其他已经存在的页面
-        if (todayFragment != null && todayFragment != targetFragment && todayFragment.isAdded()) {
-            ft.hide(todayFragment);
-        }
-        if (statsFragment != null && statsFragment != targetFragment && statsFragment.isAdded()) {
-            ft.hide(statsFragment);
-        }
-        if (mineFragment != null && mineFragment != targetFragment && mineFragment.isAdded()) {
-            ft.hide(mineFragment);
-        }
+        if (todayFragment != null && todayFragment != targetFragment) ft.hide(todayFragment);
+        if (statsFragment != null && statsFragment != targetFragment) ft.hide(statsFragment);
+        if (mineFragment != null && mineFragment != targetFragment) ft.hide(mineFragment);
 
-        ft.commitAllowingStateLoss();
+        ft.commit();
     }
 
     // 更新底部按钮的颜色（选中的变绿，其他变灰）
@@ -90,13 +84,13 @@ public class MainActivity extends AppCompatActivity {
         tvTabMine.setTypeface(null, android.graphics.Typeface.NORMAL);
 
         if (index == 0) {
-            tvTabToday.setTextColor(Color.parseColor("#f19d39"));
+            tvTabToday.setTextColor(Color.parseColor("#4CAF50"));
             tvTabToday.setTypeface(null, android.graphics.Typeface.BOLD);
         } else if (index == 1) {
-            tvTabStats.setTextColor(Color.parseColor("#f19d39"));
+            tvTabStats.setTextColor(Color.parseColor("#4CAF50"));
             tvTabStats.setTypeface(null, android.graphics.Typeface.BOLD);
         } else if (index == 2) {
-            tvTabMine.setTextColor(Color.parseColor("#f19d39"));
+            tvTabMine.setTextColor(Color.parseColor("#4CAF50"));
             tvTabMine.setTypeface(null, android.graphics.Typeface.BOLD);
         }
     }

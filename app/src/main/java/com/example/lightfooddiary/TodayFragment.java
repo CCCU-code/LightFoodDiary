@@ -15,12 +15,11 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.lightfooddiary.Food;
+import com.example.lightfooddiary.FoodAdapter;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 public class TodayFragment extends Fragment {
 
@@ -28,16 +27,16 @@ public class TodayFragment extends Fragment {
     private FoodAdapter adapter;
     private List<Food> foodList = new ArrayList<>();
     private TextView tvTotalCalorie, tvEmpty;
-    private FoodDao foodDao;
+    private int currentId = 1; // 用于假数据自增
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_today, container, false);
 
-        foodDao = new FoodDao(getContext());
         initViews(view);
         setupRecyclerView();
+        loadData(); // 加载数据
 
         return view;
     }
@@ -69,42 +68,26 @@ public class TodayFragment extends Fragment {
                 .setTitle("删除记录")
                 .setMessage("确定要删除 \"" + food.getName() + "\" 吗？")
                 .setPositiveButton("确定", (dialog, which) -> {
-                    // 从数据库删除
-                    foodDao.deleteFood(food.getId());
+                    // TODO: 以后在这里加上数据库删除代码 db.deleteFood(food.getId());
                     foodList.remove(position);
+                    // 注意：因为位置变了，这里用 notifyDataSetChanged() 最稳妥
                     adapter.notifyDataSetChanged();
                     updateTotalCalorie();
-                    // 通知 StatsFragment 数据已变更
-                    notifyDataChanged();
                 })
                 .setNegativeButton("取消", null)
                 .show();
     }
 
-    // 通知其他 Fragment 数据已变更
-    private void notifyDataChanged() {
-        Bundle result = new Bundle();
-        result.putBoolean("changed", true);
-        // 通知 StatsFragment
-        getParentFragmentManager().setFragmentResult(StatsFragment.DATA_CHANGED_KEY, result);
-        // 通知 MineFragment
-        getParentFragmentManager().setFragmentResult(MineFragment.DATA_CHANGED_KEY, result);
-    }
-
-    // 加载数据 - 从数据库读取
+    // 加载数据 (目前是假数据，后面替换为从数据库读取)
     private void loadData() {
-        foodList.clear();
-        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
-        List<Food> foodsFromDb = foodDao.getFoodsByDate(today);
-        foodList.addAll(foodsFromDb);
+        // TODO: 以后在这里改成从数据库读取 foodList = db.getAllFoods();
+        if (foodList.isEmpty()) {
+            // 给点演示数据
+            foodList.add(new Food(currentId++, "全麦面包", 150, "早餐"));
+            foodList.add(new Food(currentId++, "水煮蛋", 80, "早餐"));
+        }
         adapter.notifyDataSetChanged();
         updateTotalCalorie();
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        loadData(); // 每次回到页面时刷新数据
     }
 
     // 更新顶部总热量
@@ -144,16 +127,13 @@ public class TodayFragment extends Fragment {
                     }
 
                     int calorie = Integer.parseInt(calStr);
-                    String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
-                    Food newFood = new Food(0, name, calorie, meal, today);
+                    Food newFood = new Food(currentId++, name, calorie, meal);
 
-                    // 插入数据库
-                    foodDao.insertFood(newFood);
-                    // 重新加载数据
-                    loadData();
+                    // TODO: 以后在这里调用数据库插入: db.addFood(newFood);
+                    foodList.add(newFood);
+                    adapter.notifyItemInserted(foodList.size() - 1);
                     recyclerView.scrollToPosition(foodList.size() - 1); // 自动滚动到底部
-                    // 通知其他页面数据已变更
-                    notifyDataChanged();
+                    updateTotalCalorie();
                 })
                 .setNegativeButton("取消", null)
                 .show();
