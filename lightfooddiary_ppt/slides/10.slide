@@ -1,0 +1,148 @@
+<Slide>
+  <Box
+    width={1280}
+    height={720}
+    style={{
+      background: "#FFFFFF",
+      padding: "60px"
+    }}
+  >
+    <Box style={{ marginBottom: 30 }}>
+      <Text
+        style={{
+          fontSize: 36,
+          fontWeight: "bold",
+          color: "#1E4FA8",
+          marginBottom: 8
+        }}
+      >
+        应用效果展示
+      </Text>
+      <Box
+        style={{
+          width: 100,
+          height: 2,
+          background: "#1E4FA8"
+        }}
+      />
+    </Box>
+
+    <Box style={{ flexDirection: "row", gap: 24, height: 480 }}>
+      {/* 今日页面 */}
+      <Box
+        style={{
+          flex: 1,
+          padding: "20px",
+          background: "#F7F9FC",
+          borderRadius: 12,
+          border: "2px solid #E8EFF8"
+        }}
+      >
+        <Text style={{ fontSize: 20, fontWeight: "bold", color: "#1E4FA8", marginBottom: 16, textAlign: "center" }}>
+          今日页面
+        </Text>
+        <Box
+          style={{
+            height: 320,
+            background: "#FFFFFF",
+            borderRadius: 8,
+            border: "2px dashed #1E4FA8",
+            justifyContent: "center",
+            alignItems: "center"
+          }}
+        >
+          <Text style={{ fontSize: 16, color: "#1A2230", textAlign: "center" }}>
+            [请插入截图]
+          </Text>
+        </Box>
+      </Box>
+
+      {/* 统计页面 */}
+      <Box
+        style={{
+          flex: 1,
+          padding: "20px",
+          background: "#F7F9FC",
+          borderRadius: 12,
+          border: "2px solid #E8EFF8"
+        }}
+      >
+        <Text style={{ fontSize: 20, fontWeight: "bold", color: "#1E4FA8", marginBottom: 16, textAlign: "center" }}>
+          统计页面
+        </Text>
+        <Box
+          style={{
+            height: 320,
+            background: "#FFFFFF",
+            borderRadius: 8,
+            border: "2px dashed #1E4FA8",
+            justifyContent: "center",
+            alignItems: "center"
+          }}
+        >
+          <Text style={{ fontSize: 16, color: "#1A2230", textAlign: "center" }}>
+            [请插入截图]
+          </Text>
+        </Box>
+      </Box>
+
+      {/* 我的页面 */}
+      <Box
+        style={{
+          flex: 1,
+          padding: "20px",
+          background: "#F7F9FC",
+          borderRadius: 12,
+          border: "2px solid #E8EFF8"
+        }}
+      >
+        <Text style={{ fontSize: 20, fontWeight: "bold", color: "#1E4FA8", marginBottom: 16, textAlign: "center" }}>
+          我的页面
+        </Text>
+        <Box
+          style={{
+            height: 320,
+            background: "#FFFFFF",
+            borderRadius: 8,
+            border: "2px dashed #1E4FA8",
+            justifyContent: "center",
+            alignItems: "center"
+          }}
+        >
+          <Text style={{ fontSize: 16, color: "#1A2230", textAlign: "center" }}>
+            [请插入截图]
+          </Text>
+        </Box>
+      </Box>
+
+      {/* AI对话页面 */}
+      <Box
+        style={{
+          flex: 1,
+          padding: "20px",
+          background: "#F7F9FC",
+          borderRadius: 12,
+          border: "2px solid #E8EFF8"
+        }}
+      >
+        <Text style={{ fontSize: 20, fontWeight: "bold", color: "#1E4FA8", marginBottom: 16, textAlign: "center" }}>
+          AI对话
+        </Text>
+        <Box
+          style={{
+            height: 320,
+            background: "#FFFFFF",
+            borderRadius: 8,
+            border: "2px dashed #1E4FA8",
+            justifyContent: "center",
+            alignItems: "center"
+          }}
+        >
+          <Text style={{ fontSize: 16, color: "#1A2230", textAlign: "center" }}>
+            [请插入截图]
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

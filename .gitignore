@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# WorkBuddy memory files
+.workbuddy/
+*.workbuddy

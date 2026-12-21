@@ -1,0 +1,60 @@
+<Slide>
+  <Box
+    width={1280}
+    height={720}
+    style={{
+      background: "linear-gradient(135deg, #1E4FA8 0%, #0E3F8C 100%)",
+      justifyContent: "center",
+      alignItems: "center"
+    }}
+  >
+    <Box style={{ alignItems: "center", padding: "0 120px" }}>
+      <Text
+        style={{
+          fontSize: 72,
+          fontWeight: "bold",
+          color: "#FFFFFF",
+          marginBottom: 24,
+          textAlign: "center"
+        }}
+      >
+        LightFoodDiary
+      </Text>
+      <Text
+        style={{
+          fontSize: 32,
+          color: "#E8EFF8",
+          marginBottom: 60,
+          textAlign: "center"
+        }}
+      >
+        轻量饮食记录助手
+      </Text>
+      <Box
+        style={{
+          width: 80,
+          height: 2,
+          background: "#FFFFFF",
+          marginBottom: 60
+        }}
+      />
+      <Text
+        style={{
+          fontSize: 24,
+          color: "#E8EFF8",
+          marginBottom: 16
+        }}
+      >
+        移动开发课程期末大作业
+      </Text>
+      <Text
+        style={{
+          fontSize: 20,
+          color: "#E8EFF8"
+        }}
+      >
+        2024年
+      </Text>
+    </Box>
+  </Box>
+</Slide>
