@@ -5,34 +5,51 @@
     android:orientation="vertical"
     android:background="#FFFFFF">
 
+    <!-- 顶部标题栏 -->
     <LinearLayout
         android:id="@+id/top_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="#f19d39"
-        android:padding="24dp">
+        android:paddingTop="60dp"
+        android:paddingBottom="24dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:gravity="center">
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/count_seven_day_total_hot"
-            android:textSize="30sp"
+            android:textSize="28sp"
             android:textStyle="bold"
-            android:gravity="center"
-            android:padding="20dp"
             android:textColor="#FFFFFF"/>
     </LinearLayout>
 
-
-
-    <!-- 核心控件，ID 必须是 list_view_stats -->
+    <!-- 统计列表 -->
     <ListView
         android:id="@+id/list_view_stats"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:divider="#E0E0E0"
         android:dividerHeight="1dp"
         android:padding="16dp"
         android:clipToPadding="false"/>
+
+    <!-- 底部分析按钮 -->
+    <Button
+        android:id="@+id/btn_analyze_ai"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#f19d39"
+        android:text="分析饮食数据"
+        android:textSize="16sp"
+        android:textColor="#FFFFFF"
+        android:padding="12dp"/>
+
 </LinearLayout>

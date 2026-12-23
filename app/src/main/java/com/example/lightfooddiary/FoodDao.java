@@ -16,12 +16,21 @@ public class FoodDao {
 
     public void insertFood(Food food) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
+        
+        // 插入饮食记录
         ContentValues values = new ContentValues();
         values.put(FoodDbHelper.COL_NAME, food.getName());
         values.put(FoodDbHelper.COL_CALORIE, food.getCalorie());
         values.put(FoodDbHelper.COL_MEAL, food.getMeal());
-        values.put(FoodDbHelper.COL_DATE, food.getDate()); // 👈 存入日期
+        values.put(FoodDbHelper.COL_DATE, food.getDate());
         db.insert(FoodDbHelper.TABLE_NAME, null, values);
+
+        // 同时存入缓存表（永久保存）
+        ContentValues cacheValues = new ContentValues();
+        cacheValues.put(FoodDbHelper.CACHE_NAME, food.getName());
+        cacheValues.put(FoodDbHelper.CACHE_CALORIE, food.getCalorie());
+        db.replace(FoodDbHelper.CACHE_TABLE, null, cacheValues);
+
         db.close();
     }
 
@@ -35,7 +44,7 @@ public class FoodDao {
                 String name = cursor.getString(cursor.getColumnIndexOrThrow(FoodDbHelper.COL_NAME));
                 int calorie = cursor.getInt(cursor.getColumnIndexOrThrow(FoodDbHelper.COL_CALORIE));
                 String meal = cursor.getString(cursor.getColumnIndexOrThrow(FoodDbHelper.COL_MEAL));
-                String date = cursor.getString(cursor.getColumnIndexOrThrow(FoodDbHelper.COL_DATE)); // 👈 读出日期
+                String date = cursor.getString(cursor.getColumnIndexOrThrow(FoodDbHelper.COL_DATE));
                 list.add(new Food(id, name, calorie, meal, date));
             } while (cursor.moveToNext());
         }
@@ -47,10 +56,11 @@ public class FoodDao {
     public void deleteFood(int id) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.delete(FoodDbHelper.TABLE_NAME, FoodDbHelper.COL_ID + "=?", new String[]{String.valueOf(id)});
+        // 注意：删除记录时不删除缓存，缓存永久保留
         db.close();
     }
 
-    // 👇 新增：根据日期查询总热量（统计页用）
+    // 根据日期查询总热量（统计页用）
     public int getCaloriesByDate(String date) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         int total = 0;
@@ -67,7 +77,6 @@ public class FoodDao {
     public List<Food> getFoodsByDate(String date) {
         List<Food> list = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        // 查询条件：date = 传入的日期
         Cursor cursor = db.query(FoodDbHelper.TABLE_NAME, null, FoodDbHelper.COL_DATE + "=?", new String[]{date}, null, null, null);
         if (cursor.moveToFirst()) {
             do {
@@ -82,5 +91,20 @@ public class FoodDao {
         cursor.close();
         db.close();
         return list;
+    }
+
+    // 从缓存表查询食物热量（永久缓存，删除记录后仍在）
+    public int getCalorieByName(String name) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        String sql = "SELECT " + FoodDbHelper.CACHE_CALORIE + " FROM " + FoodDbHelper.CACHE_TABLE +
+                " WHERE " + FoodDbHelper.CACHE_NAME + " = ? LIMIT 1";
+        Cursor cursor = db.rawQuery(sql, new String[]{name});
+        int calorie = -1;
+        if (cursor.moveToFirst()) {
+            calorie = cursor.getInt(0);
+        }
+        cursor.close();
+        db.close();
+        return calorie;
     }
 }

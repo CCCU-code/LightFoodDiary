@@ -308,6 +308,6 @@ public class MineFragment extends Fragment {
     private void notifyDataChanged() {
         Bundle result = new Bundle();
         result.putBoolean("changed", true);
-        getParentFragmentManager().setFragmentResult(StatsFragment.DATA_CHANGED_KEY, result);
+        getParentFragmentManager().setFragmentResult(DATA_CHANGED_KEY, result);
     }
 }

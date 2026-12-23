@@ -94,7 +94,7 @@ public class ChatActivity extends AppCompatActivity {
         // 在子线程中调用API
         new Thread(() -> {
             try {
-                String response = makeDeepSeekAPIRequest(userMessage);
+                String response = stripMarkdown(makeDeepSeekAPIRequest(userMessage));
                 
                 // 回到主线程更新UI
                 new Handler(Looper.getMainLooper()).post(() -> {
@@ -146,7 +146,8 @@ public class ChatActivity extends AppCompatActivity {
                 "（例如：\"本次分析基于12月15日、12月17日、12月18日共3天的记录\"）\n" +
                 "5. 用户问每天该吃什么时，给出具体的食物建议和热量估算\n" +
                 "6. 回复简洁实用，控制在300字以内\n" +
-                "7. 不要编造数据，只基于提供的饮食数据分析";
+                "7. 不要编造数据，只基于提供的饮食数据分析\n" +
+                "8. 重要：回复必须是纯文本格式，禁止使用任何Markdown语法，包括**加粗**、*斜体*、#标题、-列表符号、`代码`等，直接输出自然语言即可";
         
         String requestBody = "{" +
                 "\"model\": \"deepseek-chat\"," +
@@ -235,6 +236,35 @@ public class ChatActivity extends AppCompatActivity {
         }
         
         return "抱歉，我暂时无法分析您的饮食数据。";
+    }
+
+    /**
+     * 去除AI回复中的Markdown格式标记，只保留纯文本内容
+     */
+    private String stripMarkdown(String text) {
+        if (text == null || text.isEmpty()) {
+            return text;
+        }
+        String result = text;
+        // 去除代码块标记 ```
+        result = result.replaceAll("```[^`]*```", "");
+        result = result.replaceAll("```", "");
+        // 去除加粗 **text** 或 __text__
+        result = result.replaceAll("\\*\\*(.+?)\\*\\*", "$1");
+        result = result.replaceAll("__(.+?)__", "$1");
+        // 去除斜体 *text* 或 _text_
+        result = result.replaceAll("\\*(.+?)\\*", "$1");
+        // 去除标题标记 # ## ### 等
+        result = result.replaceAll("(?m)^#{1,6}\\s*", "");
+        // 去除行内代码标记 `text`
+        result = result.replaceAll("`([^`]+)`", "$1");
+        // 去除引用标记 >
+        result = result.replaceAll("(?m)^>\\s*", "");
+        // 去除分隔线 --- 或 ***
+        result = result.replaceAll("(?m)^[-*_]{3,}\\s*$", "");
+        // 清理多余空行
+        result = result.replaceAll("\\n{3,}", "\\n\\n");
+        return result.trim();
     }
 
     private String getDietDataSummary() {

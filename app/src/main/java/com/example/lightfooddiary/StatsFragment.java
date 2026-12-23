@@ -1,17 +1,20 @@
 package com.example.lightfooddiary;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.Button;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentResultListener;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -20,6 +23,8 @@ import java.util.List;
 import java.util.Locale;
 
 public class StatsFragment extends Fragment {
+
+    public static final String DATA_CHANGED_KEY = "data_changed_key";
 
     private ListView listView;
     private List<DayStat> statList = new ArrayList<>();
@@ -30,10 +35,31 @@ public class StatsFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_stats, container, false);
         listView = view.findViewById(R.id.list_view_stats);
+        Button btnAnalyzeAI = view.findViewById(R.id.btn_analyze_ai);
         foodDao = new FoodDao(getContext());
 
-        // 把 loadStats() 从 onCreateView 里删掉，或者留在这里不写
+        // 设置AI分析按钮点击事件
+        btnAnalyzeAI.setOnClickListener(v -> {
+            Intent intent = new Intent(getContext(), ChatActivity.class);
+            intent.putExtra("auto_message", "帮我分析近七天的饮食习惯");
+            startActivity(intent);
+        });
+
+        // 监听数据变更通知
+        setupDataChangeObserver();
+
         return view;
+    }
+
+    // 监听数据变更通知
+    private void setupDataChangeObserver() {
+        getParentFragmentManager().setFragmentResultListener(DATA_CHANGED_KEY, getViewLifecycleOwner(), new FragmentResultListener() {
+            @Override
+            public void onFragmentResult(@NonNull String requestKey, @NonNull Bundle result) {
+                // 收到数据变更通知，重新加载数据
+                loadStats();
+            }
+        });
     }
 
     @Override
@@ -58,7 +84,7 @@ public class StatsFragment extends Fragment {
             String queryDate = sdf.format(calendar.getTime());
             String displayDate = displaySdf.format(calendar.getTime());
 
-            // 👈 核心：从数据库查询这一天的总热量！
+            // 核心：从数据库查询这一天的总热量！
             int calorie = foodDao.getCaloriesByDate(queryDate);
 
             if (i == 0) {
